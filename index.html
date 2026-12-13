@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taste compiler</title>
+<meta name="claude:search" content="Taste compiler: a page that turns what a person likes and dislikes into a written taste file any AI agent can follow. You answer a few questions, mark sample patterns green or red on a dot board, and copy the compiled file. It shows onboarding patterns, design principles with checkable rules, and a scoring rubric, each with its source. Also called a taste kit, design board or preference board.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Taste compiler</p>
+    <h1>Taste is data. Write it down and any agent can follow it.</h1>
+    <p class="lede">Answer a few questions and mark the samples you like and dislike. The page compiles your marks into one taste file. Hand that file to any AI agent before it builds, and to a second agent to score what was built.</p>
+    <div class="toprow">
+      <label class="field inline" for="projName">Name this taste file
+        <input id="projName" type="text" autocomplete="off" placeholder="My project">
+      </label>
+      <div class="presetbox" id="presetBox" hidden>
+        <button type="button" class="btn ghost" id="loadPreset"></button>
+      </div>
+      <button type="button" class="btn ghost" id="resetAll">Start over</button>
+    </div>
+    <ol class="steps" id="stepNav"></ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="why" class="band">
+    <h2>Why this works</h2>
+    <div class="why" id="whyList"></div>
+  </section>
+
+  <section id="questions" class="band">
+    <h2><span class="num">1</span> Say who it is for</h2>
+    <p class="sub">Limits make better work. An agent with no limits falls back on the most common answer.</p>
+    <div id="qList" class="qlist"></div>
+    <h3>Pick up to five feel words</h3>
+    <div id="feelWords" class="chips" role="group" aria-label="Feel words"></div>
+    <h3>Where is the sweet spot?</h3>
+    <p class="sub">Good design is familiar enough to belong and different enough to be worth noticing.</p>
+    <div class="slider">
+      <span>Blends in</span>
+      <input id="sweet" type="range" min="1" max="5" step="1" value="2" aria-label="Sweet spot from blends in to stands out">
+      <span>Stands out</span>
+    </div>
+    <p class="sweetline" id="sweetLine"></p>
+  </section>
+
+  <section id="board" class="band">
+    <h2><span class="num">2</span> Mark the board</h2>
+    <p class="sub">Green for what you want. Red for what you never want. Leave the rest alone. Pointing at a sample ends the guessing that words cause.</p>
+    <div class="tally" id="tally" aria-live="polite"></div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="rules" class="band">
+    <h2><span class="num">3</span> Add your own rules</h2>
+    <p class="sub">Anything already decided: colours, type, wording, things you never want to see. One rule per line.</p>
+    <label class="field" for="ownRules">Your rules
+      <textarea id="ownRules" rows="5" placeholder="One filled button per screen"></textarea>
+    </label>
+    <details class="fold">
+      <summary>The principles every taste file carries</summary>
+      <div id="principles" class="plist"></div>
+    </details>
+    <details class="fold">
+      <summary>The scoring rubric a reviewer uses</summary>
+      <div id="rubric" class="rubric"></div>
+    </details>
+  </section>
+
+  <section id="output" class="band">
+    <h2><span class="num">4</span> Your compiled taste file</h2>
+    <p class="sub">It updates as you mark. Copy it into your project as <code>TASTE.md</code>.</p>
+    <div class="outbar">
+      <button type="button" class="btn solid" id="copyOut">Copy the taste file</button>
+      <button type="button" class="btn ghost" id="copyBrief">Copy a short brief for an agent</button>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+    <pre id="out" class="out" tabindex="0"></pre>
+  </section>
+
+  <section id="sources" class="band">
+    <h2>Sources</h2>
+    <p class="sub">Every sample and principle on this page came from the research below.</p>
+    <ul id="srcList" class="src"></ul>
+  </section>
+</main>
+<footer class="wrap foot"><p>Taste compiler. Your marks stay in this browser.</p></footer>
+<script src="data.js"></script>
+<script src="presets/preset.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
