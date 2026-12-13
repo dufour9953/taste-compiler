@@ -1,10 +1,9 @@
-/* Taste compiler. Reads window.TASTE_DATA (data.js) and an optional window.TASTE_PRESET (presets/preset.js). */
+/* Taste compiler. Reads window.TASTE_DATA (data.js). */
 (function(){
   "use strict";
   var D = window.TASTE_DATA || {why:[],questions:[],feelWords:[],groups:[],samples:[],principles:[],rubric:[],sources:[]};
-  var P = window.TASTE_PRESET || null;
   var KEY = "taste-compiler-v1";
-  var blank = function(){ return {name:"",answers:{},feel:[],sweet:2,marks:{},rules:""}; };
+  var blank = function(){ return {name:"",answers:{},feel:[],sweet:2,marks:{},rules:"",others:[]}; };
   var S = blank();
   try { var raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(blank(), JSON.parse(raw)); } } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
@@ -22,7 +21,7 @@
   /* Animated previews. Built from plain text in data.js with textContent only, so no product's screenshot is copied. */
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
-  var stages = [];
+  var stages = [], paused = false;
   function piece(spec){
     var i = spec.indexOf(":"), k = spec.slice(0,i), v = spec.slice(i+1), n, parts;
     if(k==="h") return el("div","m-h",v);
@@ -79,13 +78,14 @@
     } else stages.forEach(function(st){ st.live = true; });
     if(reduce) return;   /* still pictures; pressing a preview steps it */
     setInterval(function(){
+      if(paused) return;
       stages.forEach(function(st){ if(!st.live || st.n<2) return; if(st.held){ st.held--; return; } st.show(st.i+1); });
     }, 2600);
   }
 
   function renderStatic(){
     var nav=$("stepNav");
-    [["why","Why this works"],["questions","1 Who it is for"],["board","2 Mark the board"],["rules","3 Your rules"],["output","4 Your taste file"],["sources","Sources"]].forEach(function(x){
+    [["questions","1 Who it is for"],["board","2 Mark the board"],["rules","3 Your rules"],["output","4 Your taste file"],["sources","Why this works"]].forEach(function(x){
       var li=el("li"), a=el("a",null,x[1]); a.href="#"+x[0]; li.appendChild(a); nav.appendChild(li);
     });
     D.why.forEach(function(w){ var d=el("div"); d.appendChild(el("b",null,w.head)); d.appendChild(el("span",null,w.line)); $("whyList").appendChild(d); });
@@ -100,7 +100,7 @@
       var b=el("button","chip",w); b.type="button"; b.setAttribute("aria-pressed", S.feel.indexOf(w)>-1);
       b.addEventListener("click",function(){
         var i=S.feel.indexOf(w);
-        if(i>-1) S.feel.splice(i,1); else if(S.feel.length<5) S.feel.push(w);
+        if(i>-1) S.feel.splice(i,1); else if(S.feel.length<5) S.feel.push(w); $("feelMsg").textContent = (i<0 && S.feel.indexOf(w)<0) ? "Five at most. Take one off to add another." : "";
         b.setAttribute("aria-pressed", S.feel.indexOf(w)>-1); changed();
       });
       $("feelWords").appendChild(b);
@@ -128,10 +128,9 @@
     var c=el("article","card"); c.dataset.id=s.id; c.dataset.mark=S.marks[s.id]||"";
     c.appendChild(sketch(s));
     var b=el("div","cbody"); b.appendChild(el("h4",null,s.name)); b.appendChild(el("p",null,s.line));
-    if(s.seen && s.seen.length) b.appendChild(el("span","seen","Seen in: "+s.seen.join(", ")));
-    if(s.why || s.backfires){
+    if(s.why || s.backfires || (s.seen && s.seen.length)){
       var d=el("details"); d.appendChild(el("summary",null,"Why, and when it backfires"));
-      if(s.why) d.appendChild(el("p",null,s.why)); if(s.backfires) d.appendChild(el("p",null,"Backfires: "+s.backfires)); b.appendChild(d);
+      if(s.why) d.appendChild(el("p",null,s.why)); if(s.backfires) d.appendChild(el("p",null,"Backfires: "+s.backfires)); if(s.seen && s.seen.length) d.appendChild(el("p","seen","Seen in: "+s.seen.join(", "))); b.appendChild(d);
     }
     c.appendChild(b);
     var m=el("div","marks");
@@ -151,43 +150,80 @@
 
   function picked(kind){ return D.samples.filter(function(s){ return S.marks[s.id]===kind; }); }
 
+  /* Votes from everyone: this browser plus any added people. */
+  function voters(){ return [{name:"me",marks:S.marks}].concat(S.others||[]); }
+  function tallyOf(s){ var l=0,d=0; voters().forEach(function(v){ if(v.marks[s.id]==="like") l++; else if(v.marks[s.id]==="dislike") d++; }); return {l:l,d:d}; }
+  function note(k,n){ if(n<2) return ""; return " ("+k+" of "+n+(n>=3&&k===1?", an outlier":k===n?", everyone":"")+")"; }
+  function encodeMarks(){ return "taste1:"+btoa(JSON.stringify(S.marks)); }
+  function decodeMarks(code){
+    try {
+      var m=JSON.parse(atob(String(code).trim().replace(/^taste1:/,""))), out={}, ok=false;
+      D.samples.forEach(function(s){ if(m[s.id]==="like"||m[s.id]==="dislike"){ out[s.id]=m[s.id]; ok=true; } });
+      return ok?out:null;
+    } catch(e){ return null; }
+  }
+  function renderOthers(){
+    var ul=$("otherList"); ul.textContent="";
+    (S.others||[]).forEach(function(o,i){
+      var li=el("li"); li.appendChild(el("span",null,o.name+": "+Object.keys(o.marks).length+" marks"));
+      var b=el("button","btn ghost small","Remove"); b.type="button";
+      b.addEventListener("click",function(){ S.others.splice(i,1); renderOthers(); changed(); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
   function compile(){
-    var L=[], name=(S.name||"").trim()||"Untitled";
-    L.push("# Taste file: "+name, "", "Compiled "+new Date().toISOString().slice(0,10)+" with Taste compiler.", "An agent reads this before it designs or builds anything a person will see. A second agent scores the result against it.", "");
+    var L=[], name=(S.name||"").trim()||"Untitled", n=voters().length;
+    L.push("# Taste file: "+name, "", "Compiled "+new Date().toISOString().slice(0,10)+" with Taste compiler"+(n>1?" from "+n+" people's marks":"")+".", "An agent reads this before it designs or builds anything a person will see. A second agent scores the result against it.", "");
     L.push("## Who it is for");
     var any=false;
     D.questions.forEach(function(q){ var a=(S.answers[q.id]||"").trim(); if(a){ any=true; L.push("- "+q.short+": "+a); } });
     if(!any) L.push("- Not answered yet.");
     L.push("", "## Feel", "- Words: "+(S.feel.length?S.feel.join(", "):"none picked yet"), "- Sweet spot ("+S.sweet+" of 5): "+SWEET[S.sweet], "");
-    var like=picked("like"), dis=picked("dislike");
-    L.push("## Build toward (marked green)");
+    var like=[], dis=[], split=[];
+    D.samples.forEach(function(s){ var t=tallyOf(s); if(t.l&&t.d) split.push([s,t]); else if(t.l) like.push([s,t]); else if(t.d) dis.push([s,t]); });
+    L.push("## Build toward (marked Want)");
     if(!like.length) L.push("- Nothing marked yet.");
-    like.forEach(function(s){ L.push("- "+s.name+": "+(s.rule||s.line)); });
-    L.push("", "## Never (marked red)");
+    like.forEach(function(x){ L.push("- "+x[0].name+note(x[1].l,n)+": "+(x[0].rule||x[0].line)); });
+    L.push("", "## Never (marked Never)");
     if(!dis.length) L.push("- Nothing marked yet.");
-    dis.forEach(function(s){ L.push("- "+s.name+": "+(s.never||s.line)); });
+    dis.forEach(function(x){ L.push("- "+x[0].name+note(x[1].d,n)+": "+(x[0].never||x[0].line)); });
+    if(n>1){
+      L.push("", "## Settle before building (people disagree)");
+      if(!split.length) L.push("- No disagreements.");
+      split.forEach(function(x){ L.push("- "+x[0].name+": "+x[1].l+" want, "+x[1].d+" never. Ask the owner before using or banning it."); });
+    }
     var own=(S.rules||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
     L.push("", "## Locked rules (the owner's own words)");
     if(!own.length) L.push("- None added."); own.forEach(function(r){ L.push("- "+r); });
     L.push("", "## Principles (each is a rule that can be checked)");
     D.principles.forEach(function(p){ L.push("- "+p.name+": "+p.rule); });
+    L.push("", "## Basics every screen keeps (added after a blind test)",
+      "- Tap targets at least 44px tall. Body text at least 16px.",
+      "- Show how far along the person is when there is more than one step.",
+      "- What the person entered survives a reload, with a clear way to start over.",
+      "- Anything marked done can be undone.",
+      "- Say saved, sent or done only when it is true.");
     L.push("", "## Scoring rubric (a reviewer gives each line 0, 1 or 2)");
     D.rubric.forEach(function(r){ L.push("- "+r.name+". 0: "+r.zero+" 1: "+r.one+" 2: "+r.two); });
     L.push("", "## How an agent uses this file",
       "1. Read it whole before proposing anything.",
-      "2. Build only from the green list and the locked rules. Treat the red list as hard stops.",
+      "2. Build only from the Build toward list and the locked rules. Treat the Never list as hard stops.",
       "3. When the file does not answer a question, show two or three samples and ask the owner to point. Do not guess from words.",
       "4. A different agent scores the result with the rubric. The builder never scores its own work.",
       "5. Every miss the owner names becomes a new line in this file, so it is not repeated.");
     return L.join("\n");
   }
   function brief(){
-    var like=picked("like").map(function(s){return s.name;}), dis=picked("dislike").map(function(s){return s.name;});
-    return ["Design brief for "+((S.name||"").trim()||"this project")+".",
+    var like=[], dis=[], split=[];
+    D.samples.forEach(function(s){ var t=tallyOf(s); if(t.l&&t.d) split.push(s.name); else if(t.l) like.push(s.name); else if(t.d) dis.push(s.name); });
+    var out=["Design brief for "+((S.name||"").trim()||"this project")+".",
       "Feel: "+(S.feel.join(", ")||"not set")+". Sweet spot: "+SWEET[S.sweet],
       "Build toward: "+(like.join("; ")||"nothing marked")+".",
-      "Never: "+(dis.join("; ")||"nothing marked")+".",
-      "Follow the full taste file (TASTE.md). If it does not answer something, show samples and ask the owner to point."].join("\n");
+      "Never: "+(dis.join("; ")||"nothing marked")+"."];
+    if(split.length) out.push("People disagree on, so ask first: "+split.join("; ")+".");
+    out.push("Follow the full taste file (TASTE.md). If it does not answer something, show samples and ask the owner to point.");
+    return out.join("\n");
   }
 
   function changed(){
@@ -197,9 +233,11 @@
     var t=$("tally"); t.textContent="";
     [["Want",l],["Never",d],["Unmarked",D.samples.length-l-d]].forEach(function(x){ var s=el("span"); s.appendChild(el("b",null,String(x[1]))); s.appendChild(document.createTextNode(" "+x[0].toLowerCase())); t.appendChild(s); });
     $("out").textContent = compile();
+    $("marksCode").value = encodeMarks();
   }
-  function copy(text,msg){
-    var done=function(ok){ $("copied").textContent = ok?msg:"Copy did not work here. Select the text below and copy it."; setTimeout(function(){ $("copied").textContent=""; },4000); };
+  function copy(text,msg,where){
+    var out=$(where||"copied");
+    var done=function(ok){ out.textContent = ok?msg:"Copy did not work here. Select the text below and copy it."; setTimeout(function(){ out.textContent=""; },4000); };
     try { navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);}); } catch(e){ done(false); }
   }
 
@@ -209,18 +247,26 @@
   $("sweet").value=S.sweet; $("sweet").addEventListener("input",function(){ S.sweet=+this.value; changed(); });
   $("ownRules").value=S.rules; $("ownRules").addEventListener("input",function(){ S.rules=this.value; changed(); });
   $("copyOut").addEventListener("click",function(){ copy(compile(),"Taste file copied."); });
+  $("dlOut").addEventListener("click",function(){
+    try { var u=URL.createObjectURL(new Blob([compile()],{type:"text/markdown"})), l=el("a"); l.href=u; l.download="TASTE.md"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },1000); }
+    catch(e){ $("copied").textContent="Download did not work here. Use Copy instead."; }
+  });
+  if(reduce) $("pauseBtn").hidden=true;
+  $("pauseBtn").addEventListener("click",function(){ paused=!paused; this.setAttribute("aria-pressed",paused); this.textContent=paused?"Play previews":"Pause previews"; });
   $("copyBrief").addEventListener("click",function(){ copy(brief(),"Brief copied."); });
   var armed=false;
   $("resetAll").addEventListener("click",function(){
     if(!armed){ armed=true; this.textContent="Tap again to clear everything"; var b=this; setTimeout(function(){ armed=false; b.textContent="Start over"; },4000); return; }
     S=blank(); save(); location.reload();
   });
-  if(P && P.name){
-    $("presetBox").hidden=false; $("loadPreset").textContent="Load the "+P.name+" example";
-    $("loadPreset").addEventListener("click",function(){
-      S=Object.assign(blank(),{name:P.name,answers:P.answers||{},feel:(P.feel||[]).slice(0,5),sweet:P.sweet||2,marks:P.marks||{},rules:(P.rules||[]).join("\n")});
-      save(); location.reload();
-    });
-  }
+  if(!Array.isArray(S.others)) S.others=[];
+  $("copyMarks").addEventListener("click",function(){ copy(encodeMarks(),"Code copied. Send it to whoever is compiling.","copied2"); });
+  $("addOther").addEventListener("click",function(){
+    var m=decodeMarks($("otherCode").value), nm=$("otherName").value.trim()||("Person "+(S.others.length+2));
+    if(!m){ $("otherMsg").textContent="That code did not read. Ask them to copy it again."; return; }
+    S.others.push({name:nm,marks:m}); $("otherCode").value=""; $("otherName").value=""; $("otherMsg").textContent="Added "+nm+".";
+    renderOthers(); changed();
+  });
+  renderOthers();
   changed();
 })();

@@ -10,9 +10,8 @@ questions=[
  {"id":"who","short":"Who it is for","ask":"Who is this for?","hint":"One kind of person, in plain words."},
  {"id":"job","short":"The one job","ask":"What is the one job it does for them?","hint":"One sentence."},
  {"id":"today","short":"What they use today","ask":"What do they use today that already feels normal to them?","hint":"This is the familiar base to build on."},
- {"id":"minute","short":"The first minute","ask":"What should they feel in the first minute?","hint":""},
+ {"id":"alt","short":"Instead of what","ask":"What else could they pick instead, and how should yours differ?","hint":"Belonging and standing out are both measured against these."},
  {"id":"character","short":"Character","ask":"If this were a character from a story, who would it be, and why?","hint":"A character packs a whole personality into one name."},
- {"id":"never","short":"Never mistaken for","ask":"What must it never be mistaken for?","hint":""},
 ]
 feel=["calm","clear","simple","plain","warm","quiet","friendly","human","serious","premium","editorial","precise","fast","bold","playful","technical","minimal","rich"]
 groups=[
@@ -180,7 +179,7 @@ scenes={
  "l9":[F("Numbers up top","big:128|94%|$12k","p:Whether or not they matter")],
  "l10":[F("Everything visible","tabs:A|B|C|D|E|F","split:tiles:Chart|Table;p:Filters||tiles:Feed|Alerts;p:Logs")],
 }
-examples={"who":"Owners of small local shops","job":"Helps them plan the week","today":"Texts, email and a paper diary","minute":"Relieved","character":"Samwise, steady and loyal","never":"Another complicated dashboard"}
+examples={"who":"Owners of small local shops","job":"Helps them plan the week","today":"Texts, email and a paper diary","minute":"Relieved","character":"Samwise, steady and loyal","never":"Another complicated dashboard","alt":"A paper diary, or a big project tool. Simpler than both."}
 for q in questions: q["example"]=examples.get(q["id"],"")
 for s in samples: s["scene"]=scenes.get(s["id"],[])
 data={"why":why,"questions":questions,"feelWords":feel,"groups":groups,"samples":samples,"principles":principles,"rubric":rubric,"sources":[{"title":t,"url":u} for t,u in src]}

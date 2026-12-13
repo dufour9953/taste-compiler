@@ -45,11 +45,11 @@ window.TASTE_DATA = {
    "example": "Texts, email and a paper diary"
   },
   {
-   "id": "minute",
-   "short": "The first minute",
-   "ask": "What should they feel in the first minute?",
-   "hint": "",
-   "example": "Relieved"
+   "id": "alt",
+   "short": "Instead of what",
+   "ask": "What else could they pick instead, and how should yours differ?",
+   "hint": "Belonging and standing out are both measured against these.",
+   "example": "A paper diary, or a big project tool. Simpler than both."
   },
   {
    "id": "character",
@@ -57,13 +57,6 @@ window.TASTE_DATA = {
    "ask": "If this were a character from a story, who would it be, and why?",
    "hint": "A character packs a whole personality into one name.",
    "example": "Samwise, steady and loyal"
-  },
-  {
-   "id": "never",
-   "short": "Never mistaken for",
-   "ask": "What must it never be mistaken for?",
-   "hint": "",
-   "example": "Another complicated dashboard"
   }
  ],
  "feelWords": [
