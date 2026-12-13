@@ -133,6 +133,56 @@ src=[
  ("Lyssna: five second testing","https://lyssna.com/guides/five-second-testing"),
  ("Shopify: brand archetypes","https://www.shopify.com/blog/brand-archetypes"),
 ]
+
+# Animated previews. Each scene is a list of frames; a frame is {"c": caption, "e": [elements]}.
+# Elements: h (heading), p (text), in (filled input), field (empty field), btn, ghost, row (buttons), bar (0..1),
+# tabs, tiles, bubble (assistant), me (person), tip, check, split (two columns), big (number), grad, toast, toggle, sw (swatches), type.
+F=lambda c,*e:{"c":c,"e":list(e)}
+scenes={
+ "p1":[F("One question","h:What does your business do?","in:","btn:Next"),F("They answer","h:What does your business do?","in:We bake bread","btn:Next"),F("Then the next one","h:Who do you sell to?","in:","btn:Next")],
+ "p2":[F("They use it first","h:Your first plan","p:Monday: call 3 customers","p:Tuesday: send quotes"),F("Then you ask","h:Want to keep this?","btn:Save my plan","ghost:Not now")],
+ "p3":[F("They answer","h:What do you sell?","in:Sourdough loaves","btn:Next"),F("Something real appears","toast:Made your price list","tiles:Sourdough $8|Rye $7|Rolls $4")],
+ "p4":[F("Question on the left","split:h:Who are your customers?;in:Cafes||p:Your workspace;tiles:Products"),F("Preview grows on the right","split:h:Who are your customers?;in:Cafes;btn:Next||p:Your workspace;tiles:Products|Customers")],
+ "p5":[F("Starts nearly empty","h:Good morning","p:What would you like to work on?","in:"),F("An answer adds one part","h:Good morning","in:Chasing unpaid invoices","toast:Added: Invoices"),F("Only what was needed","tabs:Today|Invoices","p:3 invoices are overdue")],
+ "p6":[F("About them, not settings","h:What best describes you?","tiles:I run a shop|I do trades|I keep books"),F("Never this","h:Choose your settings","toggle:Enable sync|0","toggle:Beta features|0")],
+ "p7":[F("Question 1 of 3","bar:0.33","h:What do you do?","in:Plumbing"),F("Question 3 of 3","bar:1","h:What is the goal this month?","in:Ten new jobs"),F("Then straight in","h:You are set","p:Here is your first week.","btn:Open it")],
+ "p8":[F("Optional step","h:Bring in your contacts?","row:Import|Skip for now"),F("Skipped, no penalty","h:All good","p:You can add contacts any time.","btn:Continue")],
+ "p9":[F("A thin line","bar:0.25","h:Your business","in:"),F("It moves forward","bar:0.75","h:Your goal","in:"),F("Not a chore list","p:Not this:","check:Add logo|0;Invite team|0;Connect bank|0;Watch video|0")],
+ "p10":[F("Empty, but helpful","h:Customers","p:People you sell to will show here.","btn:Add your first customer"),F("One tap fills it","h:Customers","tiles:Rosa's Cafe","ghost:Add another")],
+ "p11":[F("No tips up front","h:Invoices","tiles:Cafe $240|Deli $95"),F("Help when they arrive","h:Invoices","tip:Tap one to send a reminder","tiles:Cafe $240|Deli $95")],
+ "p12":[F("A working example","h:Weekly plan (example)","p:Mon: order flour","p:Tue: farmers market","ghost:Make it mine"),F("They edit, not start cold","h:Weekly plan","p:Mon: order flour","in:Wed: new cafe tasting")],
+ "p20":[F("One thing first","h:Bring in one project","tiles:Spring menu","btn:Import this one"),F("Review, then more","toast:Imported Spring menu","p:Looks right?","row:Yes, bring the rest|Stop here")],
+ "p18":[F("It asks first","bubble:Tell me about your business.","me:I fix boilers, just me and a van."),F("Then sets up","bubble:Got it. I will set up jobs and quotes for a one person trade.","btn:Sounds right")],
+ "p13":[F("Starters show the range","h:Try asking","tiles:Plan my week|Draft a quote|Who owes me?"),F("One tap starts it","me:Who owes me?","bubble:Two customers. Cafe $240 and Deli $95.")],
+ "p14":[F("Asked what it can do","me:What can you do?"),F("It answers truthfully","me:What can you do?","bubble:I can draft, plan and remind. I cannot send anything without your yes.")],
+ "p15":[F("It acts","me:Add Rosa's Cafe as a customer."),F("Then a plain receipt","toast:Added Rosa's Cafe. Could not find a phone number.","ghost:Undo")],
+ "p16":[F("New way is on","h:New home screen","p:Your day, in one list.","toggle:Use the old layout|0"),F("One switch back","h:Classic home screen","p:Back to how it was.","toggle:Use the old layout|1")],
+ "p17":[F("Present, but off","h:Extras","toggle:Auto reminders|0","toggle:Weekly report|0"),F("On only when asked","h:Extras","toggle:Auto reminders|1","toggle:Weekly report|0")],
+ "p19":[F("Honest up front","h:Before you start","p:It cannot take payments yet.","p:It cannot read handwriting.","btn:Understood")],
+ "a1":[F("Nothing seen yet","h:Create an account","field:Email","field:Password","btn:Sign up to continue")],
+ "a2":[F("Tip 1 of 9","tabs:Home|Tasks|Docs","tip:This is your sidebar. Next"),F("Tip 2 of 9","tabs:Home|Tasks|Docs","tip:This is the toolbar. Next"),F("Tip 3 of 9","tabs:Home|Tasks|Docs","tip:This is search. Next")],
+ "a3":[F("Everything at once","tabs:Home|Mail|Docs|Tasks|Chat|Files|CRM","tiles:Reports|Agents|Boards|Notes|Calls|Forms")],
+ "a4":[F("The baker sees this","h:Set up your pipeline","field:Deal stages","field:Sales quota"),F("So does the plumber","h:Set up your pipeline","field:Deal stages","field:Sales quota")],
+ "a5":[F("Settings come first","h:Step 1: Notifications","toggle:Email alerts|1","toggle:Push alerts|1","btn:Next: time zone")],
+ "a6":[F("Before any value","field:Full name","field:Company","field:Phone","field:Card number","btn:Start trial")],
+ "a7":[F("A dead end","h:Customers","p:No data yet.")],
+ "a8":[F("A choice that changes nothing","h:Pick my personality","tiles:Cheerful|Formal|Witty"),F("Same result either way","bubble:Hello. How can I help?")],
+ "a10":[F("Three guides at once","toast:New: try Reports","tip:Click here to begin","check:Finish setup|0;Take the tour|0")],
+ "a11":[F("Waiting for curiosity","h:Welcome","p:Explore when you are ready."),F("Still waiting","h:Welcome","p:Explore when you are ready.","p:...")],
+ "l1":[F("One accent, one meaning","h:Today","p:Order flour","p:Call the cafe","btn:1 needs you"),F("Not this","row:Save|Share","sw:accent|like|dislike|soft")],
+ "l2":[F("Two typefaces, fixed roles","type:Headline in serif|Body text in sans, every time."),F("Not this","type3:Three|different|faces")],
+ "l3":[F("Room to breathe","h:Today","p: ","p:One thing needs you.","p: ","btn:Open"),F("Not this","tiles:A|B|C|D|E|F","tabs:1|2|3|4|5","p:Dense text everywhere")],
+ "l4":[F("One clear action","h:Send this quote?","row:Send quote|Edit"),F("Not this","h:Send this quote?","row2:Send|Save|Share")],
+ "l5":[F("Short and clear","h:Unpaid","p:2 invoices","btn:Remind"),F("Not this","h:Unpaid","p:You currently have a total of two invoices which have not yet been paid by your customers and may need attention soon.")],
+ "l6":[F("The usual AI opener","grad:Supercharge your workflow","btn:Get started")],
+ "l7":[F("Cards for everything","tiles:Card|Card|Card|Card|Card|Card")],
+ "l8":[F("Emoji as icons","tiles:🚀 Launch|📊 Stats|✨ Magic")],
+ "l9":[F("Numbers up top","big:128|94%|$12k","p:Whether or not they matter")],
+ "l10":[F("Everything visible","tabs:A|B|C|D|E|F","split:tiles:Chart|Table;p:Filters||tiles:Feed|Alerts;p:Logs")],
+}
+examples={"who":"Owners of small local shops","job":"Helps them plan the week","today":"Texts, email and a paper diary","minute":"Relieved","character":"Samwise, steady and loyal","never":"Another complicated dashboard"}
+for q in questions: q["example"]=examples.get(q["id"],"")
+for s in samples: s["scene"]=scenes.get(s["id"],[])
 data={"why":why,"questions":questions,"feelWords":feel,"groups":groups,"samples":samples,"principles":principles,"rubric":rubric,"sources":[{"title":t,"url":u} for t,u in src]}
 open("data.js","w").write("/* Generated by build_data.py from the research files in research/. Edit there, then rebuild. */\nwindow.TASTE_DATA = "+json.dumps(data,indent=1)+";\n")
 print(len(samples),"samples",len(src),"sources")

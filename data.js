@@ -27,37 +27,43 @@ window.TASTE_DATA = {
    "id": "who",
    "short": "Who it is for",
    "ask": "Who is this for?",
-   "hint": "One kind of person, in plain words."
+   "hint": "One kind of person, in plain words.",
+   "example": "Owners of small local shops"
   },
   {
    "id": "job",
    "short": "The one job",
    "ask": "What is the one job it does for them?",
-   "hint": "One sentence."
+   "hint": "One sentence.",
+   "example": "Helps them plan the week"
   },
   {
    "id": "today",
    "short": "What they use today",
    "ask": "What do they use today that already feels normal to them?",
-   "hint": "This is the familiar base to build on."
+   "hint": "This is the familiar base to build on.",
+   "example": "Texts, email and a paper diary"
   },
   {
    "id": "minute",
    "short": "The first minute",
    "ask": "What should they feel in the first minute?",
-   "hint": ""
+   "hint": "",
+   "example": "Relieved"
   },
   {
    "id": "character",
    "short": "Character",
    "ask": "If this were a character from a story, who would it be, and why?",
-   "hint": "A character packs a whole personality into one name."
+   "hint": "A character packs a whole personality into one name.",
+   "example": "Samwise, steady and loyal"
   },
   {
    "id": "never",
    "short": "Never mistaken for",
    "ask": "What must it never be mistaken for?",
-   "hint": ""
+   "hint": "",
+   "example": "Another complicated dashboard"
   }
  ],
  "feelWords": [
@@ -117,7 +123,33 @@ window.TASTE_DATA = {
    "backfires": "Questions that depend on each other, or too many of them.",
    "sketch": "one-question",
    "rule": "Ask one thing per screen, with one input.",
-   "never": "Do not split questions one per screen."
+   "never": "Do not split questions one per screen.",
+   "scene": [
+    {
+     "c": "One question",
+     "e": [
+      "h:What does your business do?",
+      "in:",
+      "btn:Next"
+     ]
+    },
+    {
+     "c": "They answer",
+     "e": [
+      "h:What does your business do?",
+      "in:We bake bread",
+      "btn:Next"
+     ]
+    },
+    {
+     "c": "Then the next one",
+     "e": [
+      "h:Who do you sell to?",
+      "in:",
+      "btn:Next"
+     ]
+    }
+   ]
   },
   {
    "id": "p2",
@@ -131,7 +163,25 @@ window.TASTE_DATA = {
    "backfires": "Products holding personal data, where a login is expected.",
    "sketch": "empty",
    "rule": "Give something real before asking for an account.",
-   "never": "Ask for the account first."
+   "never": "Ask for the account first.",
+   "scene": [
+    {
+     "c": "They use it first",
+     "e": [
+      "h:Your first plan",
+      "p:Monday: call 3 customers",
+      "p:Tuesday: send quotes"
+     ]
+    },
+    {
+     "c": "Then you ask",
+     "e": [
+      "h:Want to keep this?",
+      "btn:Save my plan",
+      "ghost:Not now"
+     ]
+    }
+   ]
   },
   {
    "id": "p3",
@@ -147,7 +197,24 @@ window.TASTE_DATA = {
    "backfires": "The result is wrong and the person cannot tell why.",
    "sketch": "doc",
    "rule": "Every setup answer makes or changes something real.",
-   "never": "Do not build things during setup."
+   "never": "Do not build things during setup.",
+   "scene": [
+    {
+     "c": "They answer",
+     "e": [
+      "h:What do you sell?",
+      "in:Sourdough loaves",
+      "btn:Next"
+     ]
+    },
+    {
+     "c": "Something real appears",
+     "e": [
+      "toast:Made your price list",
+      "tiles:Sourdough $8|Rye $7|Rolls $4"
+     ]
+    }
+   ]
   },
   {
    "id": "p4",
@@ -161,7 +228,21 @@ window.TASTE_DATA = {
    "backfires": "A busy preview, or a phone with no room for a second panel.",
    "sketch": "template",
    "rule": "Show the thing forming beside the question, on screens wide enough.",
-   "never": "No live preview panel."
+   "never": "No live preview panel.",
+   "scene": [
+    {
+     "c": "Question on the left",
+     "e": [
+      "split:h:Who are your customers?;in:Cafes||p:Your workspace;tiles:Products"
+     ]
+    },
+    {
+     "c": "Preview grows on the right",
+     "e": [
+      "split:h:Who are your customers?;in:Cafes;btn:Next||p:Your workspace;tiles:Products|Customers"
+     ]
+    }
+   ]
   },
   {
    "id": "p5",
@@ -178,7 +259,32 @@ window.TASTE_DATA = {
    "backfires": "Essentials get hidden, or there are three or more layers to dig through.",
    "sketch": "one-button",
    "rule": "No screen, tab or feature appears until an answer or a need calls for it. Keep one visible door to what else it can do.",
-   "never": "Do not hide features until needed."
+   "never": "Do not hide features until needed.",
+   "scene": [
+    {
+     "c": "Starts nearly empty",
+     "e": [
+      "h:Good morning",
+      "p:What would you like to work on?",
+      "in:"
+     ]
+    },
+    {
+     "c": "An answer adds one part",
+     "e": [
+      "h:Good morning",
+      "in:Chasing unpaid invoices",
+      "toast:Added: Invoices"
+     ]
+    },
+    {
+     "c": "Only what was needed",
+     "e": [
+      "tabs:Today|Invoices",
+      "p:3 invoices are overdue"
+     ]
+    }
+   ]
   },
   {
    "id": "p6",
@@ -194,7 +300,24 @@ window.TASTE_DATA = {
    "backfires": "Abstract questions with no visible result.",
    "sketch": "one-question",
    "rule": "Ask about their work and goal. Never ask about settings.",
-   "never": "Do not ask about role and goal."
+   "never": "Do not ask about role and goal.",
+   "scene": [
+    {
+     "c": "About them, not settings",
+     "e": [
+      "h:What best describes you?",
+      "tiles:I run a shop|I do trades|I keep books"
+     ]
+    },
+    {
+     "c": "Never this",
+     "e": [
+      "h:Choose your settings",
+      "toggle:Enable sync|0",
+      "toggle:Beta features|0"
+     ]
+    }
+   ]
   },
   {
    "id": "p7",
@@ -209,7 +332,33 @@ window.TASTE_DATA = {
    "backfires": "The product needs more detail than five answers give. Ask the rest later, in context.",
    "sketch": "progress",
    "rule": "Open with at most five questions, then let them in.",
-   "never": "Do not cap the opening questions."
+   "never": "Do not cap the opening questions.",
+   "scene": [
+    {
+     "c": "Question 1 of 3",
+     "e": [
+      "bar:0.33",
+      "h:What do you do?",
+      "in:Plumbing"
+     ]
+    },
+    {
+     "c": "Question 3 of 3",
+     "e": [
+      "bar:1",
+      "h:What is the goal this month?",
+      "in:Ten new jobs"
+     ]
+    },
+    {
+     "c": "Then straight in",
+     "e": [
+      "h:You are set",
+      "p:Here is your first week.",
+      "btn:Open it"
+     ]
+    }
+   ]
   },
   {
    "id": "p8",
@@ -223,7 +372,24 @@ window.TASTE_DATA = {
    "backfires": "A skipped step that later features quietly depend on.",
    "sketch": "one-button",
    "rule": "Every optional step shows a skip.",
-   "never": "No skip on setup steps."
+   "never": "No skip on setup steps.",
+   "scene": [
+    {
+     "c": "Optional step",
+     "e": [
+      "h:Bring in your contacts?",
+      "row:Import|Skip for now"
+     ]
+    },
+    {
+     "c": "Skipped, no penalty",
+     "e": [
+      "h:All good",
+      "p:You can add contacts any time.",
+      "btn:Continue"
+     ]
+    }
+   ]
   },
   {
    "id": "p9",
@@ -238,7 +404,32 @@ window.TASTE_DATA = {
    "backfires": "A long line, or one that moves backward when steps are added.",
    "sketch": "progress",
    "rule": "Show progress as a short line or count.",
-   "never": "No progress line."
+   "never": "No progress line.",
+   "scene": [
+    {
+     "c": "A thin line",
+     "e": [
+      "bar:0.25",
+      "h:Your business",
+      "in:"
+     ]
+    },
+    {
+     "c": "It moves forward",
+     "e": [
+      "bar:0.75",
+      "h:Your goal",
+      "in:"
+     ]
+    },
+    {
+     "c": "Not a chore list",
+     "e": [
+      "p:Not this:",
+      "check:Add logo|0;Invite team|0;Connect bank|0;Watch video|0"
+     ]
+    }
+   ]
   },
   {
    "id": "p10",
@@ -253,7 +444,25 @@ window.TASTE_DATA = {
    "backfires": "Nagging forever, or sample data mistaken for real data.",
    "sketch": "empty",
    "rule": "Every empty area names what goes there and offers one action.",
-   "never": "Leave empty areas plain."
+   "never": "Leave empty areas plain.",
+   "scene": [
+    {
+     "c": "Empty, but helpful",
+     "e": [
+      "h:Customers",
+      "p:People you sell to will show here.",
+      "btn:Add your first customer"
+     ]
+    },
+    {
+     "c": "One tap fills it",
+     "e": [
+      "h:Customers",
+      "tiles:Rosa's Cafe",
+      "ghost:Add another"
+     ]
+    }
+   ]
   },
   {
    "id": "p11",
@@ -268,7 +477,24 @@ window.TASTE_DATA = {
    "backfires": "Quiet users who never reach the feature.",
    "sketch": "tour",
    "rule": "Ask and explain only when the person reaches the thing.",
-   "never": "Do not wait for the moment of need."
+   "never": "Do not wait for the moment of need.",
+   "scene": [
+    {
+     "c": "No tips up front",
+     "e": [
+      "h:Invoices",
+      "tiles:Cafe $240|Deli $95"
+     ]
+    },
+    {
+     "c": "Help when they arrive",
+     "e": [
+      "h:Invoices",
+      "tip:Tap one to send a reminder",
+      "tiles:Cafe $240|Deli $95"
+     ]
+    }
+   ]
   },
   {
    "id": "p12",
@@ -283,7 +509,26 @@ window.TASTE_DATA = {
    "backfires": "An example too narrow to feel relevant.",
    "sketch": "template",
    "rule": "Start from a working example the person can edit.",
-   "never": "Do not start from an example."
+   "never": "Do not start from an example.",
+   "scene": [
+    {
+     "c": "A working example",
+     "e": [
+      "h:Weekly plan (example)",
+      "p:Mon: order flour",
+      "p:Tue: farmers market",
+      "ghost:Make it mine"
+     ]
+    },
+    {
+     "c": "They edit, not start cold",
+     "e": [
+      "h:Weekly plan",
+      "p:Mon: order flour",
+      "in:Wed: new cafe tasting"
+     ]
+    }
+   ]
   },
   {
    "id": "p20",
@@ -298,7 +543,25 @@ window.TASTE_DATA = {
    "backfires": "Permission screens that frighten a non technical owner.",
    "sketch": "checklist",
    "rule": "Connect one outside tool at a time, only when an answer needs it.",
-   "never": "Do not connect tools one at a time."
+   "never": "Do not connect tools one at a time.",
+   "scene": [
+    {
+     "c": "One thing first",
+     "e": [
+      "h:Bring in one project",
+      "tiles:Spring menu",
+      "btn:Import this one"
+     ]
+    },
+    {
+     "c": "Review, then more",
+     "e": [
+      "toast:Imported Spring menu",
+      "p:Looks right?",
+      "row:Yes, bring the rest|Stop here"
+     ]
+    }
+   ]
   },
   {
    "id": "p18",
@@ -312,7 +575,23 @@ window.TASTE_DATA = {
    "backfires": "A person per user is costly. An AI interviewer removes the cost but must be honest about gaps.",
    "sketch": "chat",
    "rule": "Begin with a short conversation about their situation.",
-   "never": "No opening conversation."
+   "never": "No opening conversation.",
+   "scene": [
+    {
+     "c": "It asks first",
+     "e": [
+      "bubble:Tell me about your business.",
+      "me:I fix boilers, just me and a van."
+     ]
+    },
+    {
+     "c": "Then sets up",
+     "e": [
+      "bubble:Got it. I will set up jobs and quotes for a one person trade.",
+      "btn:Sounds right"
+     ]
+    }
+   ]
   },
   {
    "id": "p13",
@@ -328,7 +607,23 @@ window.TASTE_DATA = {
    "backfires": "Vague starters, or ones that promise what it cannot do.",
    "sketch": "chat",
    "rule": "Offer a few broad starter prompts that show the range.",
-   "never": "No starter prompts."
+   "never": "No starter prompts.",
+   "scene": [
+    {
+     "c": "Starters show the range",
+     "e": [
+      "h:Try asking",
+      "tiles:Plan my week|Draft a quote|Who owes me?"
+     ]
+    },
+    {
+     "c": "One tap starts it",
+     "e": [
+      "me:Who owes me?",
+      "bubble:Two customers. Cafe $240 and Deli $95."
+     ]
+    }
+   ]
   },
   {
    "id": "p14",
@@ -342,7 +637,22 @@ window.TASTE_DATA = {
    "backfires": "The feature list changes and the description goes stale.",
    "sketch": "chat",
    "rule": "The assistant states what it can and cannot do, from the real list.",
-   "never": "Do not have the assistant describe itself."
+   "never": "Do not have the assistant describe itself.",
+   "scene": [
+    {
+     "c": "Asked what it can do",
+     "e": [
+      "me:What can you do?"
+     ]
+    },
+    {
+     "c": "It answers truthfully",
+     "e": [
+      "me:What can you do?",
+      "bubble:I can draft, plan and remind. I cannot send anything without your yes."
+     ]
+    }
+   ]
   },
   {
    "id": "p15",
@@ -357,7 +667,22 @@ window.TASTE_DATA = {
    "backfires": "Long or technical receipts.",
    "sketch": "doc",
    "rule": "After every action, one plain sentence: what changed, what did not, how to undo.",
-   "never": "No receipts after actions."
+   "never": "No receipts after actions.",
+   "scene": [
+    {
+     "c": "It acts",
+     "e": [
+      "me:Add Rosa's Cafe as a customer."
+     ]
+    },
+    {
+     "c": "Then a plain receipt",
+     "e": [
+      "toast:Added Rosa's Cafe. Could not find a phone number.",
+      "ghost:Undo"
+     ]
+    }
+   ]
   },
   {
    "id": "p16",
@@ -371,7 +696,25 @@ window.TASTE_DATA = {
    "backfires": "A buried switch the lost person never finds.",
    "sketch": "one-button",
    "rule": "Any new default can be undone with one visible switch.",
-   "never": "No switch back."
+   "never": "No switch back.",
+   "scene": [
+    {
+     "c": "New way is on",
+     "e": [
+      "h:New home screen",
+      "p:Your day, in one list.",
+      "toggle:Use the old layout|0"
+     ]
+    },
+    {
+     "c": "One switch back",
+     "e": [
+      "h:Classic home screen",
+      "p:Back to how it was.",
+      "toggle:Use the old layout|1"
+     ]
+    }
+   ]
   },
   {
    "id": "p17",
@@ -386,7 +729,25 @@ window.TASTE_DATA = {
    "backfires": "People never learn the extra exists.",
    "sketch": "checklist",
    "rule": "Costly or powerful features start switched off.",
-   "never": "Do not start extras switched off."
+   "never": "Do not start extras switched off.",
+   "scene": [
+    {
+     "c": "Present, but off",
+     "e": [
+      "h:Extras",
+      "toggle:Auto reminders|0",
+      "toggle:Weekly report|0"
+     ]
+    },
+    {
+     "c": "On only when asked",
+     "e": [
+      "h:Extras",
+      "toggle:Auto reminders|1",
+      "toggle:Weekly report|0"
+     ]
+    }
+   ]
   },
   {
    "id": "p19",
@@ -400,7 +761,18 @@ window.TASTE_DATA = {
    "backfires": "Telling replaces fixing a core gap.",
    "sketch": "doc",
    "rule": "Say plainly what it cannot do yet.",
-   "never": "Do not list what is missing."
+   "never": "Do not list what is missing.",
+   "scene": [
+    {
+     "c": "Honest up front",
+     "e": [
+      "h:Before you start",
+      "p:It cannot take payments yet.",
+      "p:It cannot read handwriting.",
+      "btn:Understood"
+     ]
+    }
+   ]
   },
   {
    "id": "a1",
@@ -414,7 +786,18 @@ window.TASTE_DATA = {
    "backfires": "Fine for banking or email, where a login is expected.",
    "sketch": "wall",
    "rule": "Ask for an account before showing anything.",
-   "never": "No account wall before the person has received something useful."
+   "never": "No account wall before the person has received something useful.",
+   "scene": [
+    {
+     "c": "Nothing seen yet",
+     "e": [
+      "h:Create an account",
+      "field:Email",
+      "field:Password",
+      "btn:Sign up to continue"
+     ]
+    }
+   ]
   },
   {
    "id": "a2",
@@ -428,7 +811,30 @@ window.TASTE_DATA = {
    "backfires": "Short walkthroughs triggered by an action can work.",
    "sketch": "tour",
    "rule": "Open with a guided tour.",
-   "never": "No popup or tooltip tour at first login."
+   "never": "No popup or tooltip tour at first login.",
+   "scene": [
+    {
+     "c": "Tip 1 of 9",
+     "e": [
+      "tabs:Home|Tasks|Docs",
+      "tip:This is your sidebar. Next"
+     ]
+    },
+    {
+     "c": "Tip 2 of 9",
+     "e": [
+      "tabs:Home|Tasks|Docs",
+      "tip:This is the toolbar. Next"
+     ]
+    },
+    {
+     "c": "Tip 3 of 9",
+     "e": [
+      "tabs:Home|Tasks|Docs",
+      "tip:This is search. Next"
+     ]
+    }
+   ]
   },
   {
    "id": "a3",
@@ -442,7 +848,16 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "wall-of-tabs",
    "rule": "Show everything it can do up front.",
-   "never": "No wall of tabs or feature list on arrival."
+   "never": "No wall of tabs or feature list on arrival.",
+   "scene": [
+    {
+     "c": "Everything at once",
+     "e": [
+      "tabs:Home|Mail|Docs|Tasks|Chat|Files|CRM",
+      "tiles:Reports|Agents|Boards|Notes|Calls|Forms"
+     ]
+    }
+   ]
   },
   {
    "id": "a4",
@@ -456,7 +871,25 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "doc",
    "rule": "Use one flow for every kind of user.",
-   "never": "Never the same first screens for every kind of user."
+   "never": "Never the same first screens for every kind of user.",
+   "scene": [
+    {
+     "c": "The baker sees this",
+     "e": [
+      "h:Set up your pipeline",
+      "field:Deal stages",
+      "field:Sales quota"
+     ]
+    },
+    {
+     "c": "So does the plumber",
+     "e": [
+      "h:Set up your pipeline",
+      "field:Deal stages",
+      "field:Sales quota"
+     ]
+    }
+   ]
   },
   {
    "id": "a5",
@@ -470,7 +903,18 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "checklist",
    "rule": "Put setup first.",
-   "never": "No settings before the first useful result."
+   "never": "No settings before the first useful result.",
+   "scene": [
+    {
+     "c": "Settings come first",
+     "e": [
+      "h:Step 1: Notifications",
+      "toggle:Email alerts|1",
+      "toggle:Push alerts|1",
+      "btn:Next: time zone"
+     ]
+    }
+   ]
   },
   {
    "id": "a6",
@@ -484,7 +928,19 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "wall",
    "rule": "Use a full signup form.",
-   "never": "No long form or payment card before value."
+   "never": "No long form or payment card before value.",
+   "scene": [
+    {
+     "c": "Before any value",
+     "e": [
+      "field:Full name",
+      "field:Company",
+      "field:Phone",
+      "field:Card number",
+      "btn:Start trial"
+     ]
+    }
+   ]
   },
   {
    "id": "a7",
@@ -498,7 +954,16 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "empty",
    "rule": "Leave empty areas saying only that nothing is here.",
-   "never": "No empty area without a next step."
+   "never": "No empty area without a next step.",
+   "scene": [
+    {
+     "c": "A dead end",
+     "e": [
+      "h:Customers",
+      "p:No data yet."
+     ]
+    }
+   ]
   },
   {
    "id": "a8",
@@ -512,7 +977,22 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "one-question",
    "rule": "Ask setup questions that change nothing visible.",
-   "never": "Cut any question whose answer changes nothing visible."
+   "never": "Cut any question whose answer changes nothing visible.",
+   "scene": [
+    {
+     "c": "A choice that changes nothing",
+     "e": [
+      "h:Pick my personality",
+      "tiles:Cheerful|Formal|Witty"
+     ]
+    },
+    {
+     "c": "Same result either way",
+     "e": [
+      "bubble:Hello. How can I help?"
+     ]
+    }
+   ]
   },
   {
    "id": "a10",
@@ -526,7 +1006,17 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "tour",
    "rule": "Stack several guides at once.",
-   "never": "Only one voice guiding at a time."
+   "never": "Only one voice guiding at a time.",
+   "scene": [
+    {
+     "c": "Three guides at once",
+     "e": [
+      "toast:New: try Reports",
+      "tip:Click here to begin",
+      "check:Finish setup|0;Take the tour|0"
+     ]
+    }
+   ]
   },
   {
    "id": "a11",
@@ -540,7 +1030,24 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "empty",
    "rule": "Wait for the person to explore.",
-   "never": "Never leave a quiet person with nothing prompting the next step."
+   "never": "Never leave a quiet person with nothing prompting the next step.",
+   "scene": [
+    {
+     "c": "Waiting for curiosity",
+     "e": [
+      "h:Welcome",
+      "p:Explore when you are ready."
+     ]
+    },
+    {
+     "c": "Still waiting",
+     "e": [
+      "h:Welcome",
+      "p:Explore when you are ready.",
+      "p:..."
+     ]
+    }
+   ]
   },
   {
    "id": "l1",
@@ -552,7 +1059,25 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "one-button",
    "rule": "One accent colour, used for one meaning only.",
-   "never": "More than one accent is fine."
+   "never": "More than one accent is fine.",
+   "scene": [
+    {
+     "c": "One accent, one meaning",
+     "e": [
+      "h:Today",
+      "p:Order flour",
+      "p:Call the cafe",
+      "btn:1 needs you"
+     ]
+    },
+    {
+     "c": "Not this",
+     "e": [
+      "row:Save|Share",
+      "sw:accent|like|dislike|soft"
+     ]
+    }
+   ]
   },
   {
    "id": "l2",
@@ -564,7 +1089,21 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "doc",
    "rule": "Two typefaces at most, each with a fixed role.",
-   "never": "No fixed typeface pair."
+   "never": "No fixed typeface pair.",
+   "scene": [
+    {
+     "c": "Two typefaces, fixed roles",
+     "e": [
+      "type:Headline in serif|Body text in sans, every time."
+     ]
+    },
+    {
+     "c": "Not this",
+     "e": [
+      "type3:Three|different|faces"
+     ]
+    }
+   ]
   },
   {
    "id": "l3",
@@ -576,7 +1115,27 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "empty",
    "rule": "Few elements per screen, with clear space between groups.",
-   "never": "Fill the screen."
+   "never": "Fill the screen.",
+   "scene": [
+    {
+     "c": "Room to breathe",
+     "e": [
+      "h:Today",
+      "p: ",
+      "p:One thing needs you.",
+      "p: ",
+      "btn:Open"
+     ]
+    },
+    {
+     "c": "Not this",
+     "e": [
+      "tiles:A|B|C|D|E|F",
+      "tabs:1|2|3|4|5",
+      "p:Dense text everywhere"
+     ]
+    }
+   ]
   },
   {
    "id": "l4",
@@ -588,7 +1147,23 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "one-button",
    "rule": "One primary action per screen.",
-   "never": "Several main buttons are fine."
+   "never": "Several main buttons are fine.",
+   "scene": [
+    {
+     "c": "One clear action",
+     "e": [
+      "h:Send this quote?",
+      "row:Send quote|Edit"
+     ]
+    },
+    {
+     "c": "Not this",
+     "e": [
+      "h:Send this quote?",
+      "row2:Send|Save|Share"
+     ]
+    }
+   ]
   },
   {
    "id": "l5",
@@ -600,7 +1175,24 @@ window.TASTE_DATA = {
    "backfires": "Meaning gets lost if labels are cut too far.",
    "sketch": "one-question",
    "rule": "Short labels. One line of help at most.",
-   "never": "Explain things at length on screen."
+   "never": "Explain things at length on screen.",
+   "scene": [
+    {
+     "c": "Short and clear",
+     "e": [
+      "h:Unpaid",
+      "p:2 invoices",
+      "btn:Remind"
+     ]
+    },
+    {
+     "c": "Not this",
+     "e": [
+      "h:Unpaid",
+      "p:You currently have a total of two invoices which have not yet been paid by your customers and may need attention soon."
+     ]
+    }
+   ]
   },
   {
    "id": "l6",
@@ -614,7 +1206,16 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "wall",
    "rule": "Open with a gradient banner.",
-   "never": "No gradient hero."
+   "never": "No gradient hero.",
+   "scene": [
+    {
+     "c": "The usual AI opener",
+     "e": [
+      "grad:Supercharge your workflow",
+      "btn:Get started"
+     ]
+    }
+   ]
   },
   {
    "id": "l7",
@@ -628,7 +1229,15 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "wall-of-tabs",
    "rule": "Put everything in cards.",
-   "never": "No uniform card grid as the default layout."
+   "never": "No uniform card grid as the default layout.",
+   "scene": [
+    {
+     "c": "Cards for everything",
+     "e": [
+      "tiles:Card|Card|Card|Card|Card|Card"
+     ]
+    }
+   ]
   },
   {
    "id": "l8",
@@ -642,7 +1251,15 @@ window.TASTE_DATA = {
    "backfires": "",
    "sketch": "checklist",
    "rule": "Use emoji as icons.",
-   "never": "No emoji on screen."
+   "never": "No emoji on screen.",
+   "scene": [
+    {
+     "c": "Emoji as icons",
+     "e": [
+      "tiles:\ud83d\ude80 Launch|\ud83d\udcca Stats|\u2728 Magic"
+     ]
+    }
+   ]
   },
   {
    "id": "l9",
@@ -656,7 +1273,16 @@ window.TASTE_DATA = {
    "backfires": "Fine when those numbers are the point of the page.",
    "sketch": "template",
    "rule": "Open with a row of number tiles.",
-   "never": "No statistic strip unless the numbers are the point."
+   "never": "No statistic strip unless the numbers are the point.",
+   "scene": [
+    {
+     "c": "Numbers up top",
+     "e": [
+      "big:128|94%|$12k",
+      "p:Whether or not they matter"
+     ]
+    }
+   ]
   },
   {
    "id": "l10",
@@ -668,7 +1294,16 @@ window.TASTE_DATA = {
    "backfires": "Right for expert tools used all day.",
    "sketch": "wall-of-tabs",
    "rule": "Show many panels at once.",
-   "never": "No dense dashboard."
+   "never": "No dense dashboard.",
+   "scene": [
+    {
+     "c": "Everything visible",
+     "e": [
+      "tabs:A|B|C|D|E|F",
+      "split:tiles:Chart|Table;p:Filters||tiles:Feed|Alerts;p:Logs"
+     ]
+    }
+   ]
   }
  ],
  "principles": [

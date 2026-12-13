@@ -19,24 +19,68 @@
     5:"Stand out. Break the usual pattern on purpose, and accept that some people will bounce."
   };
 
-  /* small drawn sketches, so no screenshot of anyone's product is copied */
-  var SK = {
-    "one-question": ['<div class="sk t m c"></div>','<div class="sk box"></div>','<div class="sk btn a c"></div>'],
-    "wall-of-tabs": ['<div class="skrow tabs"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>','<div class="skgrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'],
-    "progress": ['<div class="skrow dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>','<div class="sk t l"></div>','<div class="sk m"></div>','<div class="sk btn a"></div>'],
-    "checklist": ['<div class="skrow"><div class="sk a" style="flex:0 0 10px"></div><div class="sk"></div></div>','<div class="skrow"><div class="sk a" style="flex:0 0 10px"></div><div class="sk"></div></div>','<div class="skrow"><div class="sk" style="flex:0 0 10px"></div><div class="sk"></div></div>','<div class="skrow"><div class="sk" style="flex:0 0 10px"></div><div class="sk"></div></div>'],
-    "tour": ['<div class="sk l"></div>','<div class="sk tip"></div>','<div class="sk m"></div>','<div class="sk s"></div>'],
-    "empty": ['<div class="sk t s c"></div>','<div class="sk m c"></div>','<div class="sk btn a c"></div>'],
-    "chat": ['<div class="sk bubble"></div>','<div class="sk bubble r"></div>','<div class="sk bubble"></div>','<div class="sk box"></div>'],
-    "template": ['<div class="sk t s"></div>','<div class="skgrid"><div class="sk a"></div><div class="sk"></div><div class="sk"></div></div>','<div class="sk m"></div>'],
-    "wall": ['<div class="sk t m c"></div>','<div class="sk box"></div>','<div class="sk box"></div>','<div class="sk btn a c"></div>'],
-    "doc": ['<div class="sk t m"></div>','<div class="sk l"></div>','<div class="sk l"></div>','<div class="sk m"></div>','<div class="sk s"></div>'],
-    "one-button": ['<div class="sk t l"></div>','<div class="sk m"></div>','<div class="skrow"><div class="sk btn a" style="flex:0 0 34%"></div><div class="sk s" style="flex:0 0 20%"></div></div>']
-  };
-  function sketch(kind){
-    var box = el("div","sketch"); box.setAttribute("aria-hidden","true");
-    box.innerHTML = (SK[kind]||SK.doc).join("");   /* fixed strings from this file only */
+  /* Animated previews. Built from plain text in data.js with textContent only, so no product's screenshot is copied. */
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+  var stages = [];
+  function piece(spec){
+    var i = spec.indexOf(":"), k = spec.slice(0,i), v = spec.slice(i+1), n, parts;
+    if(k==="h") return el("div","m-h",v);
+    if(k==="p") return el("div","m-p",v);
+    if(k==="in"){ n=el("div","m-in"); if(v){ n.appendChild(el("span","typed",v)); } n.appendChild(el("i","caret")); return n; }
+    if(k==="field"){ n=el("div","m-field"); n.appendChild(el("span",null,v)); return n; }
+    if(k==="btn") return el("div","m-btn",v);
+    if(k==="ghost") return el("div","m-ghost",v);
+    if(k==="row"||k==="row2"){ n=el("div","m-row"); v.split("|").forEach(function(x,j){ n.appendChild(el("div",(k==="row2"||j===0)?"m-btn":"m-ghost",x)); }); return n; }
+    if(k==="bar"){ n=el("div","m-bar"); var f=el("i"); f.style.width=Math.round(parseFloat(v)*100)+"%"; n.appendChild(f); return n; }
+    if(k==="tabs"){ n=el("div","m-tabs"); v.split("|").forEach(function(x,j){ n.appendChild(el("span",j===0?"on":null,x)); }); return n; }
+    if(k==="tiles"){ n=el("div","m-tiles"); v.split("|").forEach(function(x){ n.appendChild(el("span",null,x)); }); return n; }
+    if(k==="bubble") return el("div","m-bub",v);
+    if(k==="me") return el("div","m-bub me",v);
+    if(k==="tip") return el("div","m-tip",v);
+    if(k==="toast") return el("div","m-toast",v);
+    if(k==="check"){ n=el("div","m-check"); v.split(";").forEach(function(x){ parts=x.split("|"); var r=el("div",parts[1]==="1"?"done":null); r.appendChild(el("i")); r.appendChild(el("span",null,parts[0])); n.appendChild(r); }); return n; }
+    if(k==="toggle"){ parts=v.split("|"); n=el("div","m-tog"+(parts[1]==="1"?" on":"")); n.appendChild(el("span",null,parts[0])); n.appendChild(el("i")); return n; }
+    if(k==="big"){ n=el("div","m-big"); v.split("|").forEach(function(x){ n.appendChild(el("b",null,x)); }); return n; }
+    if(k==="grad") return el("div","m-grad",v);
+    if(k==="sw"){ n=el("div","m-sw"); v.split("|").forEach(function(x){ var d=el("i"); d.style.background="var(--"+x.replace(/[^a-z-]/g,"")+")"; n.appendChild(d); }); return n; }
+    if(k==="type"){ parts=v.split("|"); n=el("div","m-type"); n.appendChild(el("b",null,parts[0])); n.appendChild(el("span",null,parts[1])); return n; }
+    if(k==="type3"){ n=el("div","m-type3"); v.split("|").forEach(function(x){ n.appendChild(el("span",null,x)); }); return n; }
+    if(k==="split"){ n=el("div","m-split"); v.split("||").forEach(function(col){ var c=el("div"); col.split(";").forEach(function(x){ c.appendChild(piece(x)); }); n.appendChild(c); }); return n; }
+    return el("div","m-p",spec);
+  }
+  function sketch(s){
+    var frames = (s.scene && s.scene.length) ? s.scene : [{c:"",e:["p:"+s.line]}];
+    var box = el("button","stage"); box.type="button";
+    var screen = el("div","screen"), cap = el("div","cap"), dots = el("span","dots"), capText = el("span");
+    var nodes = frames.map(function(f){
+      var fr = el("div","frame"+(/^(Not|Never) this/.test(f.c)?" bad":""));
+      f.e.forEach(function(x){ fr.appendChild(piece(x)); });
+      screen.appendChild(fr); dots.appendChild(el("i")); return fr;
+    });
+    cap.appendChild(dots); cap.appendChild(capText); box.appendChild(screen); box.appendChild(cap);
+    var st = {box:box, n:frames.length, i:0, live:false, show:function(i){
+      st.i = (i+st.n)%st.n;
+      nodes.forEach(function(fr,j){ fr.classList.toggle("on", j===st.i); });
+      dots.querySelectorAll("i").forEach(function(d,j){ d.classList.toggle("on", j===st.i); });
+      capText.textContent = frames[st.i].c;
+      cap.classList.toggle("bad", nodes[st.i].classList.contains("bad"));
+      box.setAttribute("aria-label","Preview of "+s.name+", step "+(st.i+1)+" of "+st.n+": "+frames[st.i].c+". Press to see the next step.");
+    }};
+    if(frames.length<2) dots.hidden = true;
+    box.addEventListener("click",function(){ st.show(st.i+1); st.held = 2; });
+    st.show(0); stages.push(st);
     return box;
+  }
+  function runStages(){
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ stages.forEach(function(st){ if(st.box===e.target) st.live = e.isIntersecting; }); }); }, {threshold:0.4});
+      stages.forEach(function(st){ io.observe(st.box); });
+    } else stages.forEach(function(st){ st.live = true; });
+    if(reduce) return;   /* still pictures; pressing a preview steps it */
+    setInterval(function(){
+      stages.forEach(function(st){ if(!st.live || st.n<2) return; if(st.held){ st.held--; return; } st.show(st.i+1); });
+    }, 2600);
   }
 
   function renderStatic(){
@@ -48,7 +92,7 @@
     D.questions.forEach(function(q){
       var lab=el("label","field"); lab.htmlFor="q-"+q.id; lab.appendChild(document.createTextNode(q.ask));
       if(q.hint) lab.appendChild(el("small",null,q.hint));
-      var inp=el("input"); inp.type="text"; inp.id="q-"+q.id; inp.autocomplete="off"; inp.value=S.answers[q.id]||"";
+      var inp=el("input"); inp.type="text"; inp.id="q-"+q.id; inp.autocomplete="off"; if(q.example) inp.placeholder="For example: "+q.example; inp.value=S.answers[q.id]||"";
       inp.addEventListener("input",function(){ S.answers[q.id]=inp.value; changed(); });
       lab.appendChild(inp); $("qList").appendChild(lab);
     });
@@ -82,7 +126,7 @@
 
   function card(s){
     var c=el("article","card"); c.dataset.id=s.id; c.dataset.mark=S.marks[s.id]||"";
-    c.appendChild(sketch(s.sketch));
+    c.appendChild(sketch(s));
     var b=el("div","cbody"); b.appendChild(el("h4",null,s.name)); b.appendChild(el("p",null,s.line));
     if(s.seen && s.seen.length) b.appendChild(el("span","seen","Seen in: "+s.seen.join(", ")));
     if(s.why || s.backfires){
@@ -160,6 +204,7 @@
   }
 
   renderStatic();
+  runStages();
   $("projName").value=S.name; $("projName").addEventListener("input",function(){ S.name=this.value; changed(); });
   $("sweet").value=S.sweet; $("sweet").addEventListener("input",function(){ S.sweet=+this.value; changed(); });
   $("ownRules").value=S.rules; $("ownRules").addEventListener("input",function(){ S.rules=this.value; changed(); });
